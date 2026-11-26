@@ -1,4 +1,3 @@
-#include <microx/types.h>
 #include <microx/16550.h>
 
 static volatile unsigned char *uart = (volatile unsigned char *)UART0;

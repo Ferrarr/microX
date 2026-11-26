@@ -4,6 +4,7 @@ ENTRY(_entry)
 SECTIONS
 {
     /* OpenSBI handoff starting point */
+    /* TODO: remove hardcoded address */
     . = 0x80200000;
 
     .text : {

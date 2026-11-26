@@ -20,6 +20,23 @@ static size_t utoa(unsigned long value, char *buf)
 	return i;
 }
 
+static size_t itoa(unsigned int value, char *buf)
+{
+	char   tmp[12];
+	size_t i = 0;
+
+	do {
+		tmp[i++] = '0' + (int)(value % 10);
+		value /= 10;
+	} while (value != 0);
+
+	for (size_t j = 0; j < i; j++) {
+		buf[j] = tmp[i - 1 - j];
+	}
+
+	return i;
+}
+
 static bool print(const char *data, size_t length)
 {
 	const unsigned char *bytes = (const unsigned char *)data;
@@ -78,6 +95,35 @@ int printf(const char *restrict format, ...)
 			}
 			if (!print(str, len))
 				return -1;
+			written += len;
+		} else if (*format == 'd' || *format == 'u') {
+			bool is_signed = (*format == 'd');
+			format++;
+			char   buf[12];
+			size_t len;
+
+			if (is_signed) {
+				int val = va_arg(parameters, int);
+				if (val < 0) {
+					buf[0] = '-';
+					len = 1 + itoa(-(unsigned int)val, buf + 1);
+				} else {
+					len = itoa((unsigned int)val, buf);
+				}
+			} else {
+				int val = va_arg(parameters, unsigned int);
+				len = itoa(val, buf);
+			}
+
+			if (maxrem < len) {
+				// TODO:
+				return -1;
+			}
+
+			if (!print(buf, len)) {
+				return -1;
+			}
+
 			written += len;
 		} else if (*format == 'l' && (format[1] == 'd' || format[1] == 'u')) {
 			bool is_signed = (format[1] == 'd');

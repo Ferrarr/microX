@@ -1,13 +1,8 @@
-#include <microx/types.h>
 #include <microx/16550.h>
 #include <stdio.h>
+#include <stdint.h>
 
-/* 
- * OpenSBI guarantees when we reach only 1 hart is active
- * initialize devices based on the device tree
-*/
-
-int main(uint64 hartid, uint64 dtb_pointer)
+int main(uint64_t hartid, uint64_t dtb_pointer)
 {
 	printf("Hello from RISC-V!\n");
 

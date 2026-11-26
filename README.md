@@ -2,10 +2,11 @@
 
 ## Table of Contents
 >
-- [Introduction](##Introduction)
-- [Timeline](##Timeline)
-- [Features](##Features)
+- [Introduction](#introduction)
+- [Timeline](#timeline)
+- [Features](#features)
 - [Credits](#credits)
+- [AI Usage](#ai-usage)
 
 ---
 
@@ -19,9 +20,9 @@ So this project is really just a lesson on portability, hardware standards, and 
 
 ## Timeline
 
-October 27, 2026: Initial commit, successfully printed "Hello from QEMU RISCV" through UART.
-<br>
-October 29, 2026: Removed manual RISC-V initialization, using OpenSBI instead. Added libc based on [osdev](https://wiki.osdev.org)'s [meaty skeleton](https://wiki.osdev.org/Meaty_Skeleton)
+- October 27, 2026: Initial commit, successfully printed "Hello from QEMU RISCV" through UART.
+- October 29, 2026: Removed manual RISC-V initialization, using OpenSBI instead. Added libc based on [osdev](https://wiki.osdev.org)'s [meaty skeleton](https://wiki.osdev.org/Meaty_Skeleton)
+- November 27, 2026: Initialized Supervisor-level flags in entry.s and added int and uint formatting to printf, removed microx/types.h since stdint.h and stdarg.h are freestanding. -- Been bombarded with exams and midterm reports
 
 ---
 
@@ -31,4 +32,12 @@ TBA
 
 ## Credits
 
+- [xv6-riscv](https://github.com/mit-pdos/xv6-riscv)
 - [osdev wiki](https://wiki.osdev.org)
+
+## AI Usage
+
+For transparency, LLM usage is kept at a minimum:
+
+1. Concept understanding and basic code correction (I mostly "copy" from xv6, Linux, osdev, etc.)
+2. Project direction if I'm lost (as in what to build next, etc)
